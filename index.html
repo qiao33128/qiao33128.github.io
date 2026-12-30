@@ -3,7 +3,8 @@
 <!--
   王乔 · 个人作品集（数据取自 resume-zh.json）
   设计与简历保持同一套克制编辑排版：深墨蓝 + 暗铜、细分割线、字距拉开的小节标题
-  「简历里显得用力过猛的构想」在此页限量尝试：极简角纹、B2 文字印章、侧边抠图人像
+  「简历里显得用力过猛的构想」在此页限量尝试：极简角纹、B2 文字印章、精选摄影
+  photos/ 为去 EXIF、压缩后的网页尺寸照片；RAW（.rw2）与镜子自拍不上传
   TODO: 如需公开简历 PDF 或微信，请自行添加文件/链接（当前刻意不放手机号）
 -->
 <head>
@@ -92,13 +93,35 @@
     .btn-ghost:hover { border-color: var(--bronze); color: var(--bronze); }
 
     .portrait-card {
-      background: var(--paper); border: 1px solid var(--rule); padding: 14px;
+      background: var(--paper); border: 1px solid var(--rule); padding: 10px;
       box-shadow: var(--shadow); text-align: center;
     }
-    .portrait-card img { width: 100%; height: 330px; object-fit: contain; object-position: center bottom; display: block; }
+    .portrait-card img { width: 100%; height: 290px; object-fit: cover; display: block; }
     .portrait-card .caption {
       margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hair);
       font-size: .75rem; letter-spacing: .12em; color: var(--muted);
+    }
+
+    /* 摄影画廊 + 灯箱 */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gallery figure {
+      background: var(--paper); border: 1px solid var(--rule); padding: 5px;
+      cursor: zoom-in; transition: border-color .2s, transform .2s;
+    }
+    .gallery figure:hover { border-color: var(--bronze); transform: translateY(-2px); }
+    .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .gallery figcaption { font-size: .72rem; color: var(--muted); padding: 6px 3px 2px; letter-spacing: .06em; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      background: rgba(12, 18, 28, .92); align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 94vw); max-height: 80vh; object-fit: contain; }
+    .lightbox p { color: #e8ecf2; font-size: .85rem; letter-spacing: .1em; }
+    .lightbox .close {
+      position: absolute; top: 18px; right: 24px; color: #e8ecf2;
+      font-size: 1.6rem; cursor: pointer; line-height: 1;
     }
 
     /* 数字条 */
@@ -168,6 +191,7 @@
       .metric:nth-child(2) { border-right: none; }
       .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--hair); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
       .personal-note { grid-template-columns: 1fr; }
       .nav-links a:not(.theme-btn) { display: none; }
       .skill-row { flex-direction: column; gap: 2px; }
@@ -186,6 +210,7 @@
         <a href="#skills">能力</a>
         <a href="#projects">项目</a>
         <a href="#experience">经历</a>
+        <a href="#gallery">摄影</a>
         <a href="#notes">取舍</a>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题">☾</button>
       </nav>
@@ -216,8 +241,8 @@
           </div>
         </div>
         <div class="portrait-card corner-frame">
-          <img src="./photo-cutout.png" alt="王乔" />
-          <div class="caption">QIAO WANG · 2026</div>
+          <img src="./photos/p08.jpg" alt="秋叶" />
+          <div class="caption">光与影 · 2026</div>
         </div>
       </div>
     </div>
@@ -350,6 +375,28 @@
       </div>
     </section>
 
+    <section id="gallery">
+      <div class="sec-head"><h2>摄影与生活切片</h2><p>工程之外，也拍点光和影子。点击任意一张可放大。</p></div>
+      <div class="gallery">
+        <figure data-caption="机甲 · 2026.12"><img src="./photos/p01.jpg" alt="机甲" loading="lazy"><figcaption>机甲 · 2026.12</figcaption></figure>
+        <figure data-caption="一盘烤物 · 2026.12"><img src="./photos/p02.jpg" alt="一盘烤物" loading="lazy"><figcaption>一盘烤物 · 2026.12</figcaption></figure>
+        <figure data-caption="荷塘 · 2026.06"><img src="./photos/p03.jpg" alt="荷塘" loading="lazy"><figcaption>荷塘 · 2026.06</figcaption></figure>
+        <figure data-caption="荷塘边 · 2026.06"><img src="./photos/p04.jpg" alt="荷塘边" loading="lazy"><figcaption>荷塘边 · 2026.06</figcaption></figure>
+        <figure data-caption="荷与叶 · 2026.06"><img src="./photos/p05.jpg" alt="荷与叶" loading="lazy"><figcaption>荷与叶 · 2026.06</figcaption></figure>
+        <figure data-caption="花影 · 2026.12"><img src="./photos/p06.jpg" alt="花影" loading="lazy"><figcaption>花影 · 2026.12</figcaption></figure>
+        <figure data-caption="柳下 · 2026.12"><img src="./photos/p07.jpg" alt="柳下" loading="lazy"><figcaption>柳下 · 2026.12</figcaption></figure>
+        <figure data-caption="秋叶 · 2026.12"><img src="./photos/p08.jpg" alt="秋叶" loading="lazy"><figcaption>秋叶 · 2026.12</figcaption></figure>
+        <figure data-caption="银杏 · 2026.12"><img src="./photos/p09.jpg" alt="银杏" loading="lazy"><figcaption>银杏 · 2026.12</figcaption></figure>
+        <figure data-caption="桥上 · 2026.12"><img src="./photos/p10.jpg" alt="桥上" loading="lazy"><figcaption>桥上 · 2026.12</figcaption></figure>
+        <figure data-caption="红枫 · 2026.12"><img src="./photos/p11.jpg" alt="红枫" loading="lazy"><figcaption>红枫 · 2026.12</figcaption></figure>
+        <figure data-caption="桌上 · 2026.12"><img src="./photos/p12.jpg" alt="桌上" loading="lazy"><figcaption>桌上 · 2026.12</figcaption></figure>
+        <figure data-caption="老房子 · 2026.12"><img src="./photos/p13.jpg" alt="老房子" loading="lazy"><figcaption>老房子 · 2026.12</figcaption></figure>
+        <figure data-caption="墙上的龙 · 2026.12"><img src="./photos/p14.jpg" alt="墙上的龙" loading="lazy"><figcaption>墙上的龙 · 2026.12</figcaption></figure>
+        <figure data-caption="林荫道 · 2026.12"><img src="./photos/p15.jpg" alt="林荫道" loading="lazy"><figcaption>林荫道 · 2026.12</figcaption></figure>
+        <figure data-caption="夜色里的角色 · 2026.12"><img src="./photos/p16.jpg" alt="夜色里的角色" loading="lazy"><figcaption>夜色里的角色 · 2026.12</figcaption></figure>
+      </div>
+    </section>
+
     <section id="notes">
       <div class="sec-head"><h2>关于设计与取舍</h2></div>
       <div class="card personal-note">
@@ -357,7 +404,7 @@
           <h3>简历要克制，主页可以有一点个性</h3>
           <p class="desc">
             简历走深墨蓝 + 暗铜的编辑排版：不塞证书整页 A4 图（字看不清、ATS 也读不到）、不用古典角花纹与大色块、沿用原有 photo.jpg，英语只留一行「EF SET B2 · 55/100」并另附证书 PDF。
-            那些在简历里显得用力过猛的构想，放到个人主页就刚好：首屏人像框取一对极简角线，英语成绩做成一枚小文字印章，侧边放一张生活化的抠图。
+            那些在简历里显得用力过猛的构想，放到个人主页就刚好：首屏取一对极简角线，英语成绩做成一枚小文字印章，再留一页摄影给生活里的光和影子。
             工程岗的正式感留给简历，一点个人味道留在这里。
           </p>
         </div>
@@ -375,7 +422,29 @@
     <div class="wrap">© <span id="year"></span> 王乔 · 纯静态 HTML / CSS · Hosted on GitHub Pages</div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览">
+    <span class="close" aria-label="关闭">×</span>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
   <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCap = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.gallery figure').forEach((fig) => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = fig.dataset.caption || '';
+        lb.classList.add('open');
+      });
+    });
+    const closeLb = () => lb.classList.remove('open');
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
     const btn = document.getElementById('themeBtn');
     const root = document.documentElement;
     const saved = localStorage.getItem('theme');
