@@ -1,18 +1,19 @@
 # qiao33128.github.io
 
-个人作品集静态站点，托管在 GitHub Pages。
+王乔的个人作品集静态站点，内容取自 `resume-zh.json`，与简历共用深墨蓝 + 暗铜的克制编辑排版。
 
 ## 本地预览
 
-直接用浏览器打开 `index.html` 即可，无任何依赖或构建步骤。
+直接用浏览器打开 `index.html` 即可，无依赖、无构建步骤。`photo-cutout.png` 为侧边人像装饰，可随时替换。
 
 ## 发布
 
-推送到 `main` 分支后，在仓库 `Settings → Pages → Build and deployment` 选择 `Deploy from a branch` / `main` / `/ (root)`，约 1–2 分钟后生效于 `https://qiao33128.github.io`。
+推送到 `main` 分支后，GitHub Pages 自动部署至 `https://qiao33128.github.io`（仓库 Settings → Pages 已启用 `main` / `/ (root)`）。
 
-## 自定义内容
+## 内容与隐私
 
-`index.html` 中搜索 `TODO`，替换姓名、简介、项目、经历与邮箱（当前邮箱为占位值 `hello@example.com`）。项目描述已做脱敏，请勿直接写入公司内部数据。
+- 公开站点只放邮箱 `qiqi33128@163.com` 与 GitHub，刻意不放手机号；如需公开简历 PDF 或微信，请自行添加文件/链接。
+- 如需修改内容，直接编辑 `index.html`；真实数据源在 `乔的笑/以前的笑/简历/resuml/resume-zh.json`。
 
 ## 绑定免费域名
 
